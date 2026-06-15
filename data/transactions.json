@@ -1,0 +1,27 @@
+[
+  {
+    "id": "AFBF631C",
+    "type": "WITHDRAW",
+    "amount": 200000.0,
+    "fromAccount": "1234567890",
+    "timestamp": "2026-06-15 21:42:25",
+    "description": "Rút tiền tại ATM"
+  },
+  {
+    "id": "513CFA08",
+    "type": "WITHDRAW",
+    "amount": 50000.0,
+    "fromAccount": "1234567890",
+    "timestamp": "2026-06-15 21:42:34",
+    "description": "Rút tiền tại ATM"
+  },
+  {
+    "id": "94A7797D",
+    "type": "TRANSFER",
+    "amount": 50000.0,
+    "fromAccount": "1234567890",
+    "toAccount": "0987654321",
+    "timestamp": "2026-06-15 21:42:54",
+    "description": "Chuyển khoản liên ngân hàng"
+  }
+]

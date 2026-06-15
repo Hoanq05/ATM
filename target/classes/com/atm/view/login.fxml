@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox alignment="CENTER" spacing="30.0" prefHeight="600.0" prefWidth="900.0" styleClass="root" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.atm.controller.LoginController">
+   <children>
+      
+      <!-- Left side: Digital ATM Screen -->
+      <VBox alignment="CENTER" spacing="25.0" styleClass="glass-panel" prefHeight="500.0" prefWidth="440.0">
+         <children>
+            <VBox alignment="CENTER" spacing="5.0">
+               <children>
+                  <Label styleClass="header-title" text="HỆ THỐNG ATM">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <Label styleClass="sub-title" text="ỨNG DỤNG MÔ PHỎNG ATM THẾ HỆ MỚI" />
+               </children>
+            </VBox>
+            
+            <VBox spacing="15.0" fillWidth="true">
+               <children>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label text="Số tài khoản" textFill="#a29fb8">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="txtAccountNumber" promptText="Nhập 10 chữ số..." />
+                     </children>
+                  </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label text="Mã PIN (6 chữ số)" textFill="#a29fb8">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <PasswordField fx:id="txtPin" promptText="Nhập mã PIN bảo mật..." />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            
+            <Label fx:id="lblError" styleClass="error-label" text="" wrapText="true" alignment="CENTER" textAlignment="CENTER" />
+            
+            <Button fx:id="btnLogin" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogin" styleClass="neon-button" text="ĐĂNG NHẬP" />
+         </children>
+         <padding>
+            <Insets bottom="30.0" left="35.0" right="35.0" top="30.0" />
+         </padding>
+      </VBox>
+      
+      <!-- Right side: ATM Physical Numeric Keypad -->
+      <VBox alignment="CENTER" spacing="15.0" styleClass="glass-panel" prefHeight="500.0" prefWidth="320.0">
+         <children>
+            <Label text="BÀN PHÍM VẬT LÝ ATM" textFill="#8b88a5">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </Label>
+            
+            <GridPane fx:id="keypadGrid" hgap="12.0" vgap="12.0" alignment="CENTER">
+               <!-- Keypad will be populated dynamically or via XML. Defining it via XML for cleaner design -->
+               <children>
+                  <Button onAction="#handleKeypadPress" text="1" styleClass="keypad-btn" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <Button onAction="#handleKeypadPress" text="2" styleClass="keypad-btn" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Button onAction="#handleKeypadPress" text="3" styleClass="keypad-btn" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                  
+                  <Button onAction="#handleKeypadPress" text="4" styleClass="keypad-btn" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <Button onAction="#handleKeypadPress" text="5" styleClass="keypad-btn" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Button onAction="#handleKeypadPress" text="6" styleClass="keypad-btn" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                  
+                  <Button onAction="#handleKeypadPress" text="7" styleClass="keypad-btn" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                  <Button onAction="#handleKeypadPress" text="8" styleClass="keypad-btn" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Button onAction="#handleKeypadPress" text="9" styleClass="keypad-btn" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                  
+                  <Button onAction="#handleClear" text="CLR" styleClass="keypad-btn, keypad-clear" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                  <Button onAction="#handleKeypadPress" text="0" styleClass="keypad-btn" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Button onAction="#handleCancel" text="CAN" styleClass="keypad-btn, keypad-cancel" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                  
+                  <Button onAction="#handleLogin" text="ENTER" styleClass="keypad-btn, keypad-enter" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="3" prefHeight="45.0" />
+               </children>
+            </GridPane>
+            
+            <HBox alignment="CENTER" spacing="5.0">
+               <children>
+                  <Label text="Nhấp vào các trường để chọn và dùng bàn phím số." textFill="#8b88a5" wrapText="true" textAlignment="CENTER" style="-fx-font-size: 11px;" />
+               </children>
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="30.0" left="20.0" right="20.0" top="30.0" />
+         </padding>
+      </VBox>
+      
+   </children>
+</HBox>

@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<HBox prefHeight="650.0" prefWidth="1000.0" styleClass="root" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.atm.controller.DashboardController">
+   <children>
+      
+      <!-- Sidebar Navigation (Left) -->
+      <VBox spacing="20.0" prefWidth="300.0" style="-fx-background-color: #e0e0e0; -fx-border-color: #b0b0b0; -fx-border-width: 0 1 0 0; -fx-padding: 30 20 30 20;">
+         <children>
+            <!-- Logo & Brand -->
+            <VBox alignment="CENTER" spacing="5.0">
+               <children>
+                  <Label styleClass="header-title" text=" BANK" style="-fx-font-size: 20px;" />
+                  <Label styleClass="sub-title" text="HỆ THỐNG GIAO DỊCH TỰ ĐỘNG" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </VBox>
+            
+            <!-- Account Debit Card 3D effect -->
+            <VBox styleClass="card-panel" prefHeight="160.0" spacing="15.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="DEBIT CARD" textFill="rgba(255,255,255,0.6)" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-letter-spacing: 1.5;" />
+                        <!-- Empty spacer pushing content to right -->
+                        <HBox HBox.hgrow="ALWAYS" />
+                        <Label text="Visa" textFill="#ffffff" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-font-style: italic;" />
+                     </children>
+                  </HBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label fx:id="lblCardNumber" text="•••• •••• •••• 9012" textFill="#ffffff" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-font-family: 'Courier New';" />
+                        <Label fx:id="lblCardName" text="NGUYEN VAN A" textFill="#ffffff" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+                     </children>
+                  </VBox>
+                  <HBox alignment="BOTTOM_LEFT">
+                     <children>
+                        <Label text=" ATM" textFill="rgba(255,255,255,0.5)" style="-fx-font-size: 10px;" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            
+            <!-- Navigation Links -->
+            <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <Button fx:id="btnNavBalance" maxWidth="Infinity" mnemonicParsing="false" onAction="#showBalancePanel" styleClass="nav-button, nav-button-active" text="🔍 Xem số dư" />
+                  <Button fx:id="btnNavWithdraw" maxWidth="Infinity" mnemonicParsing="false" onAction="#showWithdrawPanel" styleClass="nav-button" text="💵 Rút tiền" />
+                  <Button fx:id="btnNavTransfer" maxWidth="Infinity" mnemonicParsing="false" onAction="#showTransferPanel" styleClass="nav-button" text="✈️ Chuyển khoản" />
+                  <Button fx:id="btnNavHistory" maxWidth="Infinity" mnemonicParsing="false" onAction="#showHistoryPanel" styleClass="nav-button" text="📜 Lịch sử giao dịch" />
+               </children>
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+            </VBox>
+            
+            <!-- Logout Button -->
+            <Button fx:id="btnLogout" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleLogout" styleClass="danger-button" text="🚪 ĐĂNG XUẤT" />
+         </children>
+      </VBox>
+      
+      <!-- Content StackPane (Right) -->
+      <StackPane fx:id="contentStackPane" HBox.hgrow="ALWAYS" style="-fx-padding: 30;">
+         <children>
+            
+            <!-- PANEL 1: VIEW BALANCE -->
+            <VBox fx:id="paneBalance" alignment="CENTER" spacing="30.0" styleClass="glass-panel" visible="true">
+               <children>
+                  <VBox alignment="CENTER" spacing="8.0">
+                     <children>
+                        <Label styleClass="balance-title" text="SỐ DƯ KHẢ DỤNG HIỆN TẠI" />
+                        <HBox alignment="CENTER" spacing="10.0">
+                           <children>
+                              <Label fx:id="lblBalanceAmount" styleClass="balance-amount" text="5,000,000" />
+                              <Label text="VNĐ" textFill="#00f2fe" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <Button fx:id="btnToggleBalance" mnemonicParsing="false" onAction="#toggleBalanceVisibility" styleClass="neon-button" text="👁️ Ẩn số dư" />
+                  <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #ffffff; -fx-background-radius: 4; -fx-border-color: #b0b0b0; -fx-border-width: 1; -fx-border-radius: 4; -fx-padding: 15; -fx-max-width: 350;">
+                     <children>
+                        <Label text="Thông tin an toàn" textFill="#ffffff" style="-fx-font-size: 13px; -fx-font-weight: bold;" />
+                        <Label text="Hãy bảo mật mã PIN và không chia sẻ thông tin tài khoản cho bất kỳ ai." textFill="#8b88a5" wrapText="true" textAlignment="CENTER" style="-fx-font-size: 11px;" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            
+            <!-- PANEL 2: WITHDRAW -->
+            <VBox fx:id="paneWithdraw" spacing="25.0" styleClass="glass-panel" visible="false">
+               <children>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label styleClass="header-title" text="Rút Tiền Mặt" />
+                        <Label styleClass="sub-title" text="Chọn nhanh số tiền hoặc nhập một số tiền là bội của 50.000 VNĐ." />
+                     </children>
+                  </VBox>
+                  
+                  <!-- Fast Selection Grid -->
+                  <GridPane hgap="15.0" vgap="15.0" alignment="CENTER">
+                     <columnConstraints>
+                        <ColumnConstraints percentWidth="33.3" />
+                        <ColumnConstraints percentWidth="33.3" />
+                        <ColumnConstraints percentWidth="33.3" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="50.0" />
+                        <RowConstraints minHeight="50.0" />
+                     </rowConstraints>
+                     <children>
+                        <Button onAction="#handleFastWithdraw" text="100,000đ" styleClass="cash-option-btn" GridPane.columnIndex="0" GridPane.rowIndex="0" maxWidth="Infinity" />
+                        <Button onAction="#handleFastWithdraw" text="200,000đ" styleClass="cash-option-btn" GridPane.columnIndex="1" GridPane.rowIndex="0" maxWidth="Infinity" />
+                        <Button onAction="#handleFastWithdraw" text="500,000đ" styleClass="cash-option-btn" GridPane.columnIndex="2" GridPane.rowIndex="0" maxWidth="Infinity" />
+                        
+                        <Button onAction="#handleFastWithdraw" text="1,000,000đ" styleClass="cash-option-btn" GridPane.columnIndex="0" GridPane.rowIndex="1" maxWidth="Infinity" />
+                        <Button onAction="#handleFastWithdraw" text="2,000,000đ" styleClass="cash-option-btn" GridPane.columnIndex="1" GridPane.rowIndex="1" maxWidth="Infinity" />
+                        <Button onAction="#handleFastWithdraw" text="5,000,000đ" styleClass="cash-option-btn" GridPane.columnIndex="2" GridPane.rowIndex="1" maxWidth="Infinity" />
+                     </children>
+                  </GridPane>
+                  
+                  <!-- Custom Amount Field -->
+                  <VBox spacing="10.0">
+                     <children>
+                        <Label text="Hoặc nhập số tiền khác" textFill="#a29fb8">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                           <children>
+                              <TextField fx:id="txtWithdrawAmount" promptText="Nhập số tiền..." HBox.hgrow="ALWAYS" />
+                              <Label text="VNĐ" textFill="#ffffff" style="-fx-font-size: 15px; -fx-font-weight: bold;" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <VBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label fx:id="lblWithdrawError" styleClass="error-label" text="" wrapText="true" />
+                        <Label fx:id="lblWithdrawSuccess" styleClass="success-label" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+                  
+                  <Button onAction="#handleCustomWithdraw" mnemonicParsing="false" styleClass="neon-button" text="XÁC NHẬN RÚT TIỀN" maxWidth="Infinity" />
+               </children>
+            </VBox>
+            
+            <!-- PANEL 3: TRANSFER -->
+            <VBox fx:id="paneTransfer" spacing="20.0" styleClass="glass-panel" visible="false">
+               <children>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label styleClass="header-title" text="Chuyển Khoản Liên Tài Khoản" />
+                        <Label styleClass="sub-title" text="Chuyển khoản nội bộ tức thì, không mất phí giao dịch." />
+                     </children>
+                  </VBox>
+                  
+                  <VBox spacing="15.0">
+                     <children>
+                        <!-- Recipient Account -->
+                        <VBox spacing="6.0">
+                           <children>
+                              <Label text="Số tài khoản người nhận" textFill="#a29fb8">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                 <children>
+                                    <TextField fx:id="txtRecipientAcc" promptText="Nhập số tài khoản..." HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#checkRecipientAccount" mnemonicParsing="false" styleClass="neon-button" text="Kiểm tra" style="-fx-padding: 10 15; -fx-font-size: 12px;" />
+                                 </children>
+                              </HBox>
+                              <!-- Display Recipient's Name dynamically -->
+                              <Label fx:id="lblRecipientName" text="Tên người nhận: (Vui lòng nhập và kiểm tra)" textFill="#000080" style="-fx-font-size: 12px; -fx-font-weight: bold;" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Amount -->
+                        <VBox spacing="6.0">
+                           <children>
+                              <Label text="Số tiền chuyển" textFill="#a29fb8">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                 <children>
+                                    <TextField fx:id="txtTransferAmount" promptText="Nhập số tiền..." HBox.hgrow="ALWAYS" />
+                                    <Label text="VNĐ" textFill="#ffffff" style="-fx-font-size: 15px; -fx-font-weight: bold;" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        
+                        <!-- Description -->
+                        <VBox spacing="6.0">
+                           <children>
+                              <Label text="Nội dung chuyển tiền" textFill="#a29fb8">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="txtTransferDesc" promptText="Nhập nội dung chuyển khoản..." />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  
+                  <VBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label fx:id="lblTransferError" styleClass="error-label" text="" wrapText="true" />
+                        <Label fx:id="lblTransferSuccess" styleClass="success-label" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+                  
+                  <Button onAction="#handleTransfer" mnemonicParsing="false" styleClass="neon-button" text="XÁC NHẬN CHUYỂN KHOẢN" maxWidth="Infinity" />
+               </children>
+            </VBox>
+            
+            <!-- PANEL 4: TRANSACTION HISTORY -->
+            <VBox fx:id="paneHistory" spacing="20.0" styleClass="glass-panel" visible="false">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label styleClass="header-title" text="Lịch Sử Giao Dịch" />
+                              <Label styleClass="sub-title" text="Danh sách các giao dịch gần đây của bạn." />
+                           </children>
+                        </VBox>
+                        <!-- Spacer -->
+                        <HBox HBox.hgrow="ALWAYS" />
+                        <!-- Filter buttons -->
+                        <HBox spacing="8.0" alignment="CENTER_RIGHT">
+                           <children>
+                              <Button fx:id="btnFilterAll" onAction="#handleFilterAll" styleClass="filter-btn, filter-btn-active" text="Tất cả" />
+                              <Button fx:id="btnFilterWithdraw" onAction="#handleFilterWithdraw" styleClass="filter-btn" text="Rút tiền" />
+                              <Button fx:id="btnFilterTransfer" onAction="#handleFilterTransfer" styleClass="filter-btn" text="Chuyển khoản" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  
+                  <TableView fx:id="tblHistory" VBox.vgrow="ALWAYS" prefHeight="350.0">
+                    <columns>
+                      <TableColumn fx:id="colTime" prefWidth="150.0" text="Thời gian" />
+                      <TableColumn fx:id="colType" prefWidth="100.0" text="Loại" />
+                      <TableColumn fx:id="colAmount" prefWidth="120.0" text="Số tiền (đ)" />
+                      <TableColumn fx:id="colDetails" prefWidth="140.0" text="Tài khoản liên quan" />
+                      <TableColumn fx:id="colDesc" prefWidth="160.0" text="Nội dung" />
+                    </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+               </children>
+            </VBox>
+            
+            <!-- PANEL 5: TRANSACTION SLIP RECEIPT -->
+            <VBox fx:id="paneReceipt" alignment="CENTER" spacing="20.0" styleClass="glass-panel" visible="false" style="-fx-background-color: #f0f0f0;">
+               <children>
+                  <Label text="🎉 GIAO DỊCH THÀNH CÔNG!" textFill="#2ed573" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+                  <Label text="Dưới đây là hoá đơn điện tử của bạn." textFill="#8b88a5" style="-fx-font-size: 13px;" />
+                  
+                  <!-- Thermal Receipt simulator -->
+                  <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent; -fx-max-width: 380; -fx-pref-height: 320;">
+                     <content>
+                        <VBox styleClass="receipt-container" spacing="15.0">
+                           <children>
+                              <VBox alignment="CENTER" spacing="5.0" style="-fx-border-color: #333333; -fx-border-width: 0 0 1 0; -fx-padding: 0 0 10 0;">
+                                 <children>
+                                    <Label text="NGÂN HÀNG SỐ" styleClass="receipt-text" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+                                    <Label text="BIÊN LAI GIAO DỊCH ATM" styleClass="receipt-text" style="-fx-font-weight: bold;" />
+                                    <Label text="---------------------------------" styleClass="receipt-text" />
+                                 </children>
+                              </VBox>
+                              
+                              <TextArea fx:id="txtReceiptContent" editable="false" wrapText="true" styleClass="receipt-text" style="-fx-control-inner-background: #ffffff; -fx-text-fill: #333333; -fx-background-color: transparent; -fx-border-color: transparent;" prefHeight="200.0" />
+                              
+                              <VBox alignment="CENTER" spacing="5.0" style="-fx-border-color: #333333; -fx-border-width: 1 0 0 0; -fx-padding: 10 0 0 0;">
+                                 <children>
+                                    <Label text="CẢM ƠN QUÝ KHÁCH ĐÃ SỬ DỤNG DỊCH VỤ" styleClass="receipt-text" style="-fx-font-size: 10px; -fx-font-weight: bold;" />
+                                    <Label text="Hotline hỗ trợ: 1900-XXXX" styleClass="receipt-text" style="-fx-font-size: 10px;" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </content>
+                  </ScrollPane>
+                  
+                  <HBox spacing="15.0" alignment="CENTER">
+                     <children>
+                        <Button onAction="#printReceiptMock" styleClass="neon-button" text="🖨️ In hoá đơn" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e2f5e8); -fx-border-color: #a3e2b9; -fx-text-fill: #155724; -fx-effect: none;" />
+                        <Button onAction="#closeReceipt" styleClass="neon-button" text="Đóng" style="-fx-effect: none;" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            
+         </children>
+      </StackPane>
+   </children>
+</HBox>

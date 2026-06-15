@@ -1,0 +1,23 @@
+[
+  {
+    "accountNumber": "1234567890",
+    "pin": "123456",
+    "fullName": "NGUYEN VAN A",
+    "balance": 4700000.0,
+    "status": "active"
+  },
+  {
+    "accountNumber": "0987654321",
+    "pin": "654321",
+    "fullName": "TRAN THI B",
+    "balance": 1.005E7,
+    "status": "active"
+  },
+  {
+    "accountNumber": "1111111111",
+    "pin": "111111",
+    "fullName": "LE VAN C",
+    "balance": 200000.0,
+    "status": "active"
+  }
+]

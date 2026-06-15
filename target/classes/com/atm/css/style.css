@@ -1,0 +1,304 @@
+/* style.css - Traditional Desktop Application Theme (Windows/Classic Java Style) */
+
+.root {
+    -fx-background-color: #f0f0f0; /* Standard Windows light gray background */
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Classic Windows GroupBox Panel */
+.glass-panel {
+    -fx-background-color: #e0e0e0;
+    -fx-background-radius: 4;
+    -fx-border-color: #b0b0b0;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-padding: 20;
+    -fx-effect: none;
+}
+
+/* Classic Bank Debit Card Graphic (Solid Professional Blue) */
+.card-panel {
+    -fx-background-color: linear-gradient(to bottom right, #003366, #005599);
+    -fx-background-radius: 6;
+    -fx-border-color: #002244;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-effect: none;
+    -fx-padding: 15;
+}
+
+/* Standard Inputs with White background and Grey borders */
+.text-field, .password-field {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 2;
+    -fx-border-color: #ababab;
+    -fx-border-width: 1;
+    -fx-border-radius: 2;
+    -fx-text-fill: #000000;
+    -fx-prompt-text-fill: #888888;
+    -fx-padding: 6 10;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #3b73af; /* Soft Windows blue focus border */
+    -fx-effect: none;
+}
+
+/* Classic Physical ATM Keypad Button (Solid standard grey button look) */
+.keypad-btn {
+    -fx-background-color: linear-gradient(to bottom, #ffffff 0%, #e6e6e6 100%);
+    -fx-background-radius: 4;
+    -fx-border-color: #adadad;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-text-fill: #000000;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-pref-width: 65;
+    -fx-pref-height: 45;
+    -fx-cursor: hand;
+    -fx-effect: none;
+}
+
+.keypad-btn:hover {
+    -fx-background-color: linear-gradient(to bottom, #f2f2f2 0%, #dcdcdc 100%);
+    -fx-border-color: #9c9c9c;
+}
+
+.keypad-btn:pressed {
+    -fx-background-color: #cbcbcb;
+    -fx-border-color: #8c8c8c;
+}
+
+/* Keypad functions styled like traditional alert buttons */
+.keypad-clear {
+    -fx-background-color: linear-gradient(to bottom, #fff3cd, #ffeeba);
+    -fx-border-color: #ffe8a1;
+    -fx-text-fill: #856404;
+}
+.keypad-clear:hover {
+    -fx-background-color: linear-gradient(to bottom, #fcf0c4, #fad7a0);
+}
+
+.keypad-cancel {
+    -fx-background-color: linear-gradient(to bottom, #f8d7da, #f5c6cb);
+    -fx-border-color: #f1b0b7;
+    -fx-text-fill: #721c24;
+}
+.keypad-cancel:hover {
+    -fx-background-color: linear-gradient(to bottom, #f8c9cd, #f1948a);
+}
+
+.keypad-enter {
+    -fx-background-color: linear-gradient(to bottom, #d4edda, #c3e6cb);
+    -fx-border-color: #b1dfbb;
+    -fx-text-fill: #155724;
+}
+.keypad-enter:hover {
+    -fx-background-color: linear-gradient(to bottom, #c5ecce, #82e0aa);
+}
+
+/* Traditional Grey Windows Buttons */
+.neon-button {
+    -fx-background-color: linear-gradient(to bottom, #ffffff 0%, #e6e6e6 100%);
+    -fx-background-radius: 4;
+    -fx-border-color: #adadad;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-text-fill: #000000;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20;
+    -fx-cursor: hand;
+    -fx-effect: none;
+}
+
+.neon-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #f2f2f2 0%, #dcdcdc 100%);
+    -fx-border-color: #9c9c9c;
+}
+
+.neon-button:pressed {
+    -fx-background-color: #cbcbcb;
+}
+
+/* Danger Button */
+.danger-button {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f2dede);
+    -fx-background-radius: 4;
+    -fx-border-color: #ebccd1;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-text-fill: #a94442;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #ebccd1;
+    -fx-text-fill: #a94442;
+}
+
+/* Navigation Menu Buttons */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4;
+    -fx-text-fill: #333333;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 10 15;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #e0e0e0;
+}
+
+.nav-button-active {
+    -fx-background-color: #d0d0d0;
+    -fx-text-fill: #000080; /* Blue active indicator text */
+    -fx-border-color: #000080;
+    -fx-border-width: 0 0 0 4; /* Left blue vertical bar */
+}
+
+/* Labels */
+.error-label {
+    -fx-text-fill: #c0392b;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.success-label {
+    -fx-text-fill: #27ae60;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Title text */
+.header-title {
+    -fx-text-fill: #000080; /* Bold Blue Title */
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.sub-title {
+    -fx-text-fill: #555555;
+    -fx-font-size: 12px;
+}
+
+.balance-title {
+    -fx-text-fill: #333333;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.balance-amount {
+    -fx-text-fill: #000080; /* Blue for balance values */
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+/* Cash Selection buttons */
+.cash-option-btn {
+    -fx-background-color: linear-gradient(to bottom, #ffffff 0%, #e6e6e6 100%);
+    -fx-background-radius: 4;
+    -fx-border-color: #adadad;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-text-fill: #000000;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-pref-width: 110;
+    -fx-pref-height: 45;
+    -fx-cursor: hand;
+    -fx-effect: none;
+}
+
+.cash-option-btn:hover {
+    -fx-background-color: linear-gradient(to bottom, #f2f2f2 0%, #dcdcdc 100%);
+    -fx-border-color: #9c9c9c;
+}
+
+/* Standard White-background Table View */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #e0e0e0;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 0 1 1 0;
+    -fx-size: 35;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #f0f0f0;
+    -fx-border-width: 0 0 1 0;
+    -fx-text-fill: #000000;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #f5f5f5;
+}
+
+.table-cell {
+    -fx-text-fill: #000000;
+    -fx-padding: 8;
+    -fx-font-size: 12px;
+}
+
+/* History filter buttons */
+.filter-btn {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 4;
+    -fx-border-color: #adadad;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-text-fill: #333333;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12;
+    -fx-cursor: hand;
+}
+
+.filter-btn:hover {
+    -fx-background-color: #f0f0f0;
+}
+
+.filter-btn-active {
+    -fx-background-color: #000080;
+    -fx-border-color: #000080;
+    -fx-text-fill: #ffffff;
+}
+
+/* Thermal Paper Receipt (Simple White Box) */
+.receipt-container {
+    -fx-background-color: #ffffff;
+    -fx-padding: 20;
+    -fx-border-color: #b0b0b0;
+    -fx-border-width: 1;
+    -fx-effect: none;
+}
+
+.receipt-text {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-fill: #000000;
+    -fx-font-size: 13px;
+}
